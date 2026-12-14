@@ -1,0 +1,54 @@
+[
+  {
+    "human_cost_usd": 0.0,
+    "baseline": {
+      "threshold": null,
+      "resolution_rate": 0.983,
+      "escalation_rate": 1.0,
+      "total_cost": 8.046994,
+      "cost_per_resolved": 0.008186158697863682
+    },
+    "selected": {
+      "threshold": 0.6,
+      "resolution_rate": 0.905,
+      "escalation_rate": 0.174,
+      "total_cost": 1.804843700000001,
+      "cost_per_resolved": 0.0019943024309392278
+    },
+    "saving_per_resolved": 0.7563811667296806,
+    "frontier_thresholds": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ]
+  },
+  {
+    "human_cost_usd": 1.5,
+    "baseline": {
+      "threshold": null,
+      "resolution_rate": 0.983,
+      "escalation_rate": 1.0,
+      "total_cost": 33.546994,
+      "cost_per_resolved": 0.034127155645981684
+    },
+    "selected": {
+      "threshold": 1.0,
+      "resolution_rate": 0.983,
+      "escalation_rate": 1.0,
+      "total_cost": 33.94934369999995,
+      "cost_per_resolved": 0.034536463580874824
+    },
+    "saving_per_resolved": -0.011993614092516092,
+    "frontier_thresholds": [
+      1.0
+    ]
+  }
+]

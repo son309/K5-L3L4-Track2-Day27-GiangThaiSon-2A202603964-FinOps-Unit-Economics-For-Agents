@@ -1,0 +1,22 @@
+[
+  {
+    "scenario": "A",
+    "tickets": 100,
+    "resolved": 92,
+    "model_cost_usd": 3.0,
+    "tool_cost_usd": 0.2,
+    "human_cost_usd": 12.0,
+    "total_cost_usd": 15.200000000000001,
+    "cost_per_resolved": 0.16521739130434784
+  },
+  {
+    "scenario": "B",
+    "tickets": 100,
+    "resolved": 70,
+    "model_cost_usd": 0.2,
+    "tool_cost_usd": 0.2,
+    "human_cost_usd": 45.0,
+    "total_cost_usd": 45.4,
+    "cost_per_resolved": 0.6485714285714286
+  }
+]

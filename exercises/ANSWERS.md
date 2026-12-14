@@ -1,53 +1,56 @@
 # Bài làm Ngày 27 · FinOps
 
-Họ tên:
-Mã sinh viên:
+Họ tên: Giang Thái Sơn
 
-> Trả lời ngắn gọn, dẫn số liệu bạn chạy được. Câu hỏi đầy đủ nằm trong README của từng bài.
+Mã sinh viên: 2A202603964
+
+> Kết quả chạy offline trên dữ liệu và bảng giá giả định của đề trong `common/pricing.py`.
+> Đây là tham số mô phỏng của lab, không phải xác nhận giá hay model đang được provider cung cấp.
+> Chạy lại: `python exercises/generate_submission.py --plot`; kiểm tra: `python -m pytest exercises -q`.
 
 ## Bài 1 · Unit economics
 
-1. 
-2. 
-3. 
+1. **B rẻ hơn 20 lần per call nhưng đắt hơn khoảng 3.926 lần per resolved ticket.** A dùng Sonnet: $0.0100/call, 3 call/ticket, giải quyết 92/100 ticket. Tổng cost = $3.00 model + $0.20 tool + $12.00 human = $15.20, nên $15.20/92 = **$0.165217/resolved**. B dùng Haiku: $0.0005/call, 4 call/ticket, giải quyết 70/100 ticket. Tổng = $0.20 model + $0.20 tool + $45.00 human = $45.40, nên $45.40/70 = **$0.648571/resolved**. Human escalation chiếm **99.12%** cost B. Xem [cost ledger](results/cost_ledger.md) và [200 dòng chi tiết](results/cost_ledger.csv).
+2. Gọi `h` là cost chuyển người xử lý một ticket, giữ nguyên số call và resolution. Điểm hoà vốn thoả `(3.20 + 8h)/92 = (0.40 + 30h)/70`, suy ra `h = 187.20/2200 = $0.085091/ticket` (khoảng 8.51 cent). Khi đó cả hai khoảng **$0.042182/resolved**. Dưới mức này B rẻ hơn; trên mức này A rẻ hơn.
+3. Requests served hoặc cost/token chỉ đo hoạt động trung gian. Một ticket có thể cần nhiều vòng, retry, tool và cuối cùng vẫn phải chuyển người. Tính trên mỗi call bỏ qua chất lượng và cost thất bại; tính trên mọi request còn làm mẫu số lớn lên khi retry nhiều. Nên theo dõi tổng model + tool + human chia số ticket agent thực sự giải quyết, kèm resolution rate, latency và TTFT.
 
 ## Bài 2 · Visibility & attribution
 
-1. 
-2. 
-3. 
+1. Trong **10 log prod được cung cấp**, tenant **acme** cao nhất: **$0.1320, 40.8%** trên tổng chính xác **$0.32375**; sau đó lawfirm $0.1160 và startup_x $0.04875. Nhóm tenant `(untagged)` là **$0.0270, 8.34%**, chưa thể phân bổ. Ngay cả nếu toàn bộ $0.0270 thuộc lawfirm thì lawfirm có thể lên $0.1430 và vượt acme, nên chưa thể kết luận chắc tenant cao nhất sau đối soát, càng không coi 12 log mẫu là toàn bộ invoice tháng. **Spend thiếu tag bắt buộc** là chỉ số khác: req-007 thiếu user_id, req-008 thiếu feature; tổng **$0.01875/$0.32375 = 5.79%**. req-012 thiếu tenant nhưng đủ 3 tag bắt buộc. Xem [showback](showback.md) và [FOCUS rút gọn](results/focus_rows.json).
+2. Gateway lấy user_id từ session đã xác thực hoặc service principal đã đăng ký, feature từ route/config được quản lý, model từ router đã chọn; chuẩn hoá rồi kiểm cả 3 trường trước khi gọi provider. Job nền dùng định danh service thật, không bắt buộc có người dùng tương tác và không điền tag giả để né kiểm tra. Khi không thể suy ra metadata hợp lệ thì trả lỗi rõ ràng trước khi phát sinh spend. Với hệ thống nhiều tenant, bổ sung tenant từ auth/team mapping và env từ cấu hình triển khai; cảnh báo nếu thiếu để tránh phần spend không phân bổ dù đủ 3 tag tối thiểu.
+3. Bắt đầu bằng **showback** để tenant và đội vận hành đối soát cách gắn tag, môi trường và shared cost trước khi chargeback. Rủi ro là báo cáo chưa tạo động lực giảm cost, hoặc tenant hiểu nhầm đây đã là hoá đơn. Cần owner, budget alert và lịch đối soát; chỉ chargeback khi attribution đủ tin cậy và các bên đã thống nhất cách phân bổ.
 
 ## Bài 3 · Routing & cascade theo Pareto
 
-1. 
-2. 
-3. 
-4. 
+1. Với `n=1000`, `seed=42`, `human_cost_usd=0` và các ngưỡng 0.0–1.0 bước 0.1, gate resolution ≥ 90% chọn **0.6**. Cascade giải quyết **905/1000 (90.5%)**, escalate **174/1000 (17.4%)**, tổng cost **$1.8048437**, **$0.001994302/resolved**. Sonnet-only giải quyết 983/1000 (98.3%), tổng **$8.046994**, **$0.008186159/resolved**. Tiết kiệm đúng trên cost/resolved là **75.6381%**, khác với tiết kiệm tổng cost vì số ticket giải quyết khác nhau. Xem [pareto.csv](pareto.csv) và [biểu đồ hai kịch bản](results/pareto.png).
+2. Khi `human_cost_usd=1.5`, ngưỡng tốt nhất **trong các cascade được quét** chuyển từ **0.6 lên 1.0**: resolution 98.3%, tổng **$33.9493437**, **$0.034536464/resolved**. Phí thất bại làm ưu thế tiết kiệm model biến mất. Sonnet-only cùng giả định chỉ tốn **$33.546994**, **$0.034127156/resolved**, nên cascade này còn **đắt hơn 1.1994%**. Nếu baseline cũng là lựa chọn triển khai thì chọn Sonnet-only; không gọi ngưỡng 1.0 là tối ưu toàn cục. Xem [pareto_human.csv](results/pareto_human.csv) và [so sánh](results/cascade_scenarios.json).
+3. Khi chưa tính human cost, trong các ngưỡng đã quét, **1.0** đắt hơn baseline: tất cả ticket trả cả Haiku lẫn Sonnet, resolution vẫn 98.3%; tổng **$8.4493437**, **$0.008595467/resolved**, cao hơn Sonnet-only **5%**. Với human cost $1.50, mọi ngưỡng cascade trong lần quét đều đắt hơn baseline cùng giả định. Đây là lý do phải cộng cost cả hai call và so cùng phạm vi chi phí.
+4. Cần eval độc lập từ traffic thực, kiểm confidence calibration, các nhóm intent/tenant/ngôn ngữ và trường hợp khó, leakage, drift, retry/tool/human cost thực tế, safety, p95 latency và TTFT dưới tải. Chạy canary hoặc shadow, đặt rollback và theo dõi cost/resolved. **Baseline bài 3 là 98.3%, còn fixture bài 7 là 92.0%**; không trộn hai số. Nếu áp max_eval_drop=0.02 của bài 7 trực tiếp lên kết quả bài 3 thì 0.6 giảm 7.8 điểm phần trăm và sẽ FAIL regression, dù qua gate tối thiểu 90% của bài 3. Fixture bài 7 là tình huống riêng, không chứng minh router đã đủ điều kiện production.
 
 ## Bài 4 · Prompt caching
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Với Sonnet, `h=(write_mult−1)/(write_mult−read_mult)`. TTL **5 phút: 0.25/1.20 = 20.8333%**; TTL **1 giờ: 1/1.95 = 51.2821%**. Với Haiku tương ứng **21.7391%** và **52.6316%**. Chỉ chọn TTL 1 giờ nếu prefix ổn định, khoảng cách request làm TTL 5 phút miss nhiều và hit rate đo được bù premium. Không đủ để chỉ vượt điểm hoà vốn của TTL 1 giờ: phải rẻ hơn TTL 5 phút ở traffic thực. Ví dụ 5 phút đạt 80% hit thì 1 giờ phải vượt khoảng **87.69%** mới có prefix cost thấp hơn.
+2. Cache khớp prefix từ đầu đến breakpoint. Đổi order ID ở đầu làm prefix khác ngay segment đầu, nên không tận dụng lại 8,000 token ổn định phía sau. Mỗi order mới vẫn ghi cache và trả write premium; nếu ID luôn mới thì 0 hit. Trong chuỗi 10 request của đề có 2 order lặp lại, nên đo được **2 hit/8 miss (20%)**, không phải 0%; đặt phần ổn định trước được **9 hit/1 miss (90%)**. Shared prefix khi đổi A1 sang B2 là **8,000 token** hoặc **0 token** tương ứng; mô phỏng này bỏ qua TTL.
+3. Không cache: **$0.02140/request**, **$64,200/tháng** với 100,000 request/ngày × 30 ngày. Cache hit 80%, TTL 5 phút: **$0.01004/request**, **$30,120/tháng**, tiết kiệm **$34,080 (53.08%)**. Trong request sau cache: prefix kỳ vọng $0.00464, suffix $0.00040, output $0.00500; output chiếm **49.80%**. Đòn bẩy tiếp theo là giảm output/reasoning thừa bằng format ngắn, giới hạn token phù hợp và chọn model theo tác vụ; mọi thay đổi vẫn cần eval gate.
+4. **Thí nghiệm llama.cpp tuỳ chọn chưa chạy:** môi trường không có `llama-cli`/`llama-server` trên PATH và chưa có model local được cấu hình cho lab. Không coi mô phỏng segment là số đo TTFT thực. Nếu thực hiện, giữ cùng model, token budget, cache capacity, TTL và tải; chạy hai layout với cùng danh sách ID; tách cold/warm request rồi ghi hit rate, p50/p95 TTFT và tổng latency. Kết quả offline đã chạy nằm ở [prompt_caching.txt](results/prompt_caching.txt).
 
 ## Bài 5 · Semantic-cache trap
 
-1. 
-2. 
-3. 
-4. (tuỳ chọn)
+1. Ở **0.85**, có **8 hit/16 cặp**, gồm **1 true hit và 7 false hit**, nên **false-hit rate = 7/8 = 87.5%** (mẫu số là số hit, không phải 16 cặp hay 8 near-miss). Khách có thể nhận trạng thái đơn, thông tin số điện thoại hoặc hiệu lực mã giảm giá của đối tượng khác, dẫn tới trả lời sai hoặc lộ dữ liệu. Thêm entity guard còn **1 hit, 0 false hit** trên tập này. Xem [metrics và similarity từng cặp](results/semantic_cache_metrics.json).
+2. Tăng lên **0.95** cho **0 hit**, nên code trả false-hit rate=0 theo quy ước nhưng cache không còn tiết kiệm gì. Trong dữ liệu này, ở 0.85 chỉ 1/8 paraphrase được hit; đẩy ngưỡng lên nữa làm recall về 0. Không thể suy ra một ngưỡng similarity cao luôn đảm bảo đúng; cần guard và đo cả hit rate, true hit, false hit theo tác vụ.
+3. Guard chỉ so tập token chứa chữ số. Nó bỏ sót phủ định "có"/"không", trạng thái/thời gian khác nhau viết bằng chữ, tên người/địa chỉ không có số, khác thứ tự/vai trò của cùng một tập entity, hoặc cùng ID nhưng tenant, quyền truy cập và phiên bản dữ liệu khác. Cần namespace theo tenant/quyền, kiểm intent và trạng thái, TTL/invalidation theo độ mới; dữ liệu động hoặc nhạy cảm nên tra nguồn thay vì dùng lại câu trả lời chỉ dựa trên similarity.
+4. **Embedding thật là phần tuỳ chọn, chưa đo và không gọi Gemini API.** Embedding ngữ nghĩa tốt có thể tăng điểm paraphrase nhưng cũng coi hai câu khác mã đơn là rất giống nhau; chưa có số đo thì không kết luận bẫy nhẹ hay nặng hơn. Khi đo, dùng cùng tập 16 cặp, quét ngưỡng, so true-hit recall và false-hit rate trước/sau guard; không chỉ nhìn điểm similarity trung bình. Kết quả trong bài này chỉ đến từ character trigram offline.
 
 ## Bài 6 · Log sampling
 
-1. 
-2. 
-3. 
-4. 
+1. Với **5,000 trace, seed=7**, có **50,000 log → giữ 8,538**, giảm **5.8562 lần**, tức giảm **82.924%** volume, giữ đủ **98/98 ERROR**. Có **567 trace (11.34%)** bắt buộc giữ toàn bộ do WARN/ERROR, chậm hoặc đắt, tương ứng ít nhất 5,670 log trước khi cộng mẫu trace bình thường. Vì vậy mức giảm thấp hơn 10–100×; tập này có nhiều trace ưu tiên hơn tình huống chỉ sample log bình thường trên slide. Với 1M log/ngày, 4 KB/log, cost theo tham số đề giảm **$2.10 → $0.358596/ngày**. Xem [summary](results/log_sampling_metrics.json).
+2. Bucket ổn định theo trace_id giúp quyết định nhất quán giữa bước, worker và lần chạy, tránh giữ các mẩu log ngẫu nhiên rời rạc. Theo policy cụ thể: bucket <1% giữ INFO+DEBUG; từ 1% đến <10% chỉ giữ INFO; ≥10% bỏ log thường. Vì rate khác nhau theo level, không phải mọi trace được chọn đều giữ đủ DEBUG. Các trace ưu tiên luôn giữ mọi log để truy vết đầy đủ.
+3. Head sampling quyết định khi bắt đầu request, lúc đó chưa biết latency tổng hay tổng cost sau các loop/retry. Nó có thể bỏ cả request sau này vượt 10s hoặc $1, khiến mất bằng chứng cold start, loop tốn kém hay tool chậm. Tail sampling gom các log theo trace tới khi biết kết quả rồi quyết định; cần giới hạn buffer/thời gian chờ và giữ metadata cost/latency tổng hợp của mọi request để không làm sai báo cáo FinOps.
+4. Giữ nguyên ưu tiên WARN/ERROR/outlier; tăng mẫu INFO có giới hạn cho một nhóm intent/tenant hoặc cửa sổ debug ngắn, và giữ mẫu DEBUG đầy đủ nhỏ để xem loop. Đặt budget theo event và byte, retention ngắn cho DEBUG, theo dõi volume thực và tự hạ rate khi chạm budget. Muốn ước lượng pattern traffic thường thì dùng trọng số theo xác suất chọn của từng nhóm; không dùng raw sample đã ưu tiên lỗi làm tỷ lệ lỗi toàn hệ thống.
 
 ## Bài 7 · Cut-validation gate
 
-1. 
-2. 
-3. 
-4. 
+1. **Haiku-only** rẻ nhất theo fixture: **$0.00049/resolved**, giảm **94.02%** so với baseline $0.00819. Tuy nhiên eval **0.818 < 0.90**, đồng thời giảm **0.102 > 0.02**, nên FAIL `eval_below_min`, `eval_regression`, **exit=1**. **Cascade 0.6** là ứng viên duy nhất PASS: eval 0.905, p95 latency **3,900 ms**, p95 TTFT **700 ms**, cost $0.00199, tiết kiệm **75.70%**, **exit=0**. Số tiền fixture đã làm tròn nên % khác nhẹ kết quả bài 3. Xem [báo cáo đủ 4 ứng viên và stdout CLI](gate_results.md).
+2. Scale-to-zero vẫn eval=0.92 và tiết kiệm **16.97%**, nhưng p95 latency **9,400 ms >4,000** và p95 TTFT **8,900 ms >800**, nên FAIL cả `latency_p95`, `ttft_p95`. Có thể giữ một replica nhỏ luôn warm vào khung có traffic, scale phần còn lại xuống 0; prewarm trước giờ cao điểm và route sang API khi pool lạnh. Phải đo lại cold-start dưới tải, idle cost và cost/resolved; đây là phương án đề xuất, chưa có kết quả xác nhận nó qua gate.
+3. Đặt order ID lên đầu khiến candidate tốn **$0.00910/resolved**, tăng **11.11%** dù eval/latency không đổi. Gate phải FAIL `no_savings` vì mục tiêu cắt cost chưa đạt; thêm cache còn tạo premium và độ phức tạp vận hành. Cost bằng baseline cũng FAIL vì chưa có khoản tiết kiệm. Khi so phải giữ cùng workload và phạm vi model/tool/human/infra cost.
+4. Gắn gate vào CI sau eval và benchmark, rồi chạy lại trước khi đổi router/cache/autoscaling config hoặc promote canary. CI lưu baseline, candidate, SLO, dataset/version và exit code; chỉ rollout khi PASS, tiếp tục theo dõi và rollback nếu metric xấu đi. Một override ngoại lệ phải do owner dịch vụ phối hợp người chịu trách nhiệm chất lượng/SLO phê duyệt, có lý do, hạn dùng và audit log; không tự sửa ngưỡng hay bỏ qua exit=1 để làm đẹp báo cáo. **Cả 4 CLI đã chạy:** 1 PASS, 3 FAIL mong đợi; FAIL candidate không đồng nghĩa bài làm/test bị lỗi.

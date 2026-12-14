@@ -1,0 +1,11 @@
+{
+  "total_logs": 50000,
+  "kept_logs": 8538,
+  "reduction": 5.856172405715625,
+  "error_logs_total": 98,
+  "error_logs_kept": 98,
+  "must_keep_traces": 567,
+  "total_traces": 5000,
+  "log_cost_daily_before": 2.1,
+  "log_cost_daily_after": 0.358596
+}

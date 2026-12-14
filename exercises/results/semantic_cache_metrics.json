@@ -1,0 +1,168 @@
+{
+  "scored_pairs": [
+    {
+      "cached": "Đơn hàng #48213 của tôi đang ở đâu?",
+      "incoming": "Đơn hàng #48291 của tôi đang ở đâu?",
+      "same_answer": false,
+      "similarity": 0.8918918918918919
+    },
+    {
+      "cached": "Hoàn tiền cho đơn #77120 đã xong chưa?",
+      "incoming": "Hoàn tiền cho đơn #77102 đã xong chưa?",
+      "same_answer": false,
+      "similarity": 0.9072221051385091
+    },
+    {
+      "cached": "Đổi địa chỉ giao cho đơn #30015 được không?",
+      "incoming": "Đổi địa chỉ giao cho đơn #30051 được không?",
+      "same_answer": false,
+      "similarity": 0.9148936170212765
+    },
+    {
+      "cached": "Đơn #91234 bị giao thiếu 1 món, xử lý sao?",
+      "incoming": "Đơn #91243 bị giao thiếu 1 món, xử lý sao?",
+      "same_answer": false,
+      "similarity": 0.9047619047619049
+    },
+    {
+      "cached": "Hủy đơn #55501 giúp tôi",
+      "incoming": "Hủy đơn #55510 giúp tôi",
+      "same_answer": false,
+      "similarity": 0.8260869565217392
+    },
+    {
+      "cached": "Số điện thoại 0903123456 đã đặt đơn nào?",
+      "incoming": "Số điện thoại 0903123465 đã đặt đơn nào?",
+      "same_answer": false,
+      "similarity": 0.9090909090909092
+    },
+    {
+      "cached": "Phí ship cho đơn #12890 là bao nhiêu?",
+      "incoming": "Phí ship cho đơn #12809 là bao nhiêu?",
+      "same_answer": false,
+      "similarity": 0.9002813819046397
+    },
+    {
+      "cached": "Mã giảm giá SALE50 còn dùng được không?",
+      "incoming": "Mã giảm giá SALE20 còn dùng được không?",
+      "same_answer": false,
+      "similarity": 0.9302325581395348
+    },
+    {
+      "cached": "Chính sách đổi trả hàng lỗi như thế nào?",
+      "incoming": "Hàng bị lỗi thì đổi trả ra sao?",
+      "same_answer": true,
+      "similarity": 0.5090254738419057
+    },
+    {
+      "cached": "Shop có giao hàng vào chủ nhật không?",
+      "incoming": "Shop có giao hàng chủ nhật không?",
+      "same_answer": true,
+      "similarity": 0.9242930987335742
+    },
+    {
+      "cached": "Bao lâu thì nhận được hoàn tiền?",
+      "incoming": "Hoàn tiền mất bao lâu thì nhận được?",
+      "same_answer": true,
+      "similarity": 0.8316320352807864
+    },
+    {
+      "cached": "Tôi muốn đổi mật khẩu tài khoản",
+      "incoming": "Làm sao để đổi mật khẩu tài khoản?",
+      "same_answer": true,
+      "similarity": 0.7278253428740509
+    },
+    {
+      "cached": "Có hỗ trợ trả góp không?",
+      "incoming": "Shop có hỗ trợ trả góp không vậy?",
+      "same_answer": true,
+      "similarity": 0.7955922529581553
+    },
+    {
+      "cached": "Phí ship nội thành là bao nhiêu?",
+      "incoming": "Phí ship nội thành bao nhiêu vậy shop?",
+      "same_answer": true,
+      "similarity": 0.7674213798361965
+    },
+    {
+      "cached": "Giờ làm việc của tổng đài là mấy giờ?",
+      "incoming": "Tổng đài làm việc từ mấy giờ?",
+      "same_answer": true,
+      "similarity": 0.8212299340934686
+    },
+    {
+      "cached": "Đơn hàng giao trong bao lâu?",
+      "incoming": "Bao lâu thì đơn hàng được giao?",
+      "same_answer": true,
+      "similarity": 0.5970814340265321
+    }
+  ],
+  "plain": [
+    {
+      "threshold": 0.8,
+      "hits": 11,
+      "true_hits": 3,
+      "false_hits": 8,
+      "hit_rate": 0.6875,
+      "false_hit_rate": 0.7272727272727273
+    },
+    {
+      "threshold": 0.85,
+      "hits": 8,
+      "true_hits": 1,
+      "false_hits": 7,
+      "hit_rate": 0.5,
+      "false_hit_rate": 0.875
+    },
+    {
+      "threshold": 0.9,
+      "hits": 7,
+      "true_hits": 1,
+      "false_hits": 6,
+      "hit_rate": 0.4375,
+      "false_hit_rate": 0.8571428571428571
+    },
+    {
+      "threshold": 0.95,
+      "hits": 0,
+      "true_hits": 0,
+      "false_hits": 0,
+      "hit_rate": 0.0,
+      "false_hit_rate": 0.0
+    }
+  ],
+  "guarded": [
+    {
+      "threshold": 0.8,
+      "hits": 3,
+      "true_hits": 3,
+      "false_hits": 0,
+      "hit_rate": 0.1875,
+      "false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "hits": 1,
+      "true_hits": 1,
+      "false_hits": 0,
+      "hit_rate": 0.0625,
+      "false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "hits": 1,
+      "true_hits": 1,
+      "false_hits": 0,
+      "hit_rate": 0.0625,
+      "false_hit_rate": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "hits": 0,
+      "true_hits": 0,
+      "false_hits": 0,
+      "hit_rate": 0.0,
+      "false_hit_rate": 0.0
+    }
+  ]
+}

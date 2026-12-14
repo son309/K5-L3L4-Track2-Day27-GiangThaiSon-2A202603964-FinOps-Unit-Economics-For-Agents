@@ -1,5 +1,7 @@
 # Ngày 27 · FinOps: Unit economics cho AI agent
 
+Bài làm và bằng chứng chạy: [exercises/SUBMISSION.md](exercises/SUBMISSION.md).
+
 AI20K in Action - VinUniversity
 
 Repo này gồm hai phần:

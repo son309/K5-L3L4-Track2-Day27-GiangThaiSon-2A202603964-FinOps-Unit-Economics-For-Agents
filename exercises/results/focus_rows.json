@@ -1,0 +1,170 @@
+[
+  {
+    "ChargePeriodStart": "2026-12-01T09:00:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 13500,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.039,
+    "Tags": {
+      "user_id": "u_001",
+      "feature": "summary",
+      "tenant": "acme",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T09:02:10Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 8800,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.024,
+    "Tags": {
+      "user_id": "u_002",
+      "feature": "support_chat",
+      "tenant": "startup_x",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T09:05:42Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-haiku-5-5",
+    "ConsumedQuantity": 22000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.003,
+    "Tags": {
+      "user_id": "u_003",
+      "feature": "faq_bot",
+      "tenant": "acme",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T10:11:05Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 33000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.09,
+    "Tags": {
+      "user_id": "u_001",
+      "feature": "summary",
+      "tenant": "acme",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T10:30:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-opus-5-5",
+    "ConsumedQuantity": 12000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.08,
+    "Tags": {
+      "user_id": "u_004",
+      "feature": "contract_review",
+      "tenant": "lawfirm",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T11:00:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 55000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.15,
+    "Tags": {
+      "user_id": "dev_truong",
+      "feature": "summary",
+      "tenant": "internal",
+      "env": "dev"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T11:20:33Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-haiku-5-5",
+    "ConsumedQuantity": 5500,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.00075,
+    "Tags": {
+      "user_id": null,
+      "feature": "faq_bot",
+      "tenant": "startup_x",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T12:01:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 6600,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.018,
+    "Tags": {
+      "user_id": "u_005",
+      "feature": null,
+      "tenant": "startup_x",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T13:45:12Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-haiku-5-5",
+    "ConsumedQuantity": 44000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.006,
+    "Tags": {
+      "user_id": "u_002",
+      "feature": "support_chat",
+      "tenant": "startup_x",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T14:00:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-opus-5-5",
+    "ConsumedQuantity": 5000,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.036,
+    "Tags": {
+      "user_id": "u_004",
+      "feature": "contract_review",
+      "tenant": "lawfirm",
+      "env": "prod"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T15:10:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 2300,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.007,
+    "Tags": {
+      "user_id": "u_006",
+      "feature": "summary",
+      "tenant": "acme",
+      "env": "staging"
+    }
+  },
+  {
+    "ChargePeriodStart": "2026-12-01T16:20:00Z",
+    "ProviderName": "Anthropic",
+    "ServiceName": "claude-sonnet-5-5",
+    "ConsumedQuantity": 9900,
+    "ConsumedUnit": "Tokens",
+    "BilledCost": 0.027,
+    "Tags": {
+      "user_id": "u_007",
+      "feature": "support_chat",
+      "tenant": null,
+      "env": "prod"
+    }
+  }
+]

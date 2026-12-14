@@ -1,0 +1,58 @@
+[
+  {
+    "file": "cut_cascade_th06.json",
+    "name": "cascade Haiku → Sonnet, ngưỡng 0.6",
+    "eval_score": 0.905,
+    "cost_per_resolved": 0.00199,
+    "saving": 0.757020757020757,
+    "p95_latency_ms": 3900,
+    "p95_ttft_ms": 700,
+    "passed": true,
+    "reasons": [],
+    "exit_code": 0
+  },
+  {
+    "file": "cut_haiku_only.json",
+    "name": "100% Haiku 5.5",
+    "eval_score": 0.818,
+    "cost_per_resolved": 0.00049,
+    "saving": 0.9401709401709402,
+    "p95_latency_ms": 1900,
+    "p95_ttft_ms": 300,
+    "passed": false,
+    "reasons": [
+      "eval_below_min",
+      "eval_regression"
+    ],
+    "exit_code": 1
+  },
+  {
+    "file": "cut_scale_to_zero.json",
+    "name": "self-hosted, scale-to-zero ban đêm",
+    "eval_score": 0.92,
+    "cost_per_resolved": 0.0068,
+    "saving": 0.16971916971916967,
+    "p95_latency_ms": 9400,
+    "p95_ttft_ms": 8900,
+    "passed": false,
+    "reasons": [
+      "latency_p95",
+      "ttft_p95"
+    ],
+    "exit_code": 1
+  },
+  {
+    "file": "cut_prefix_order_id_first.json",
+    "name": "bật prompt cache nhưng đặt order ID lên đầu prompt",
+    "eval_score": 0.92,
+    "cost_per_resolved": 0.0091,
+    "saving": -0.11111111111111116,
+    "p95_latency_ms": 3350,
+    "p95_ttft_ms": 560,
+    "passed": false,
+    "reasons": [
+      "no_savings"
+    ],
+    "exit_code": 1
+  }
+]
